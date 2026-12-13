@@ -337,6 +337,7 @@ button {
 }
 
 .callsign-input {
+  min-width: 0;
   flex: 1;
   font-family: var(--font-mono);
   font-size: 1.25rem;
@@ -470,6 +471,19 @@ button {
   display: none !important;
 }
 
+.storage-warning {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: #ffe6b8;
+  color: #2a1d05;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 1366px) {
   .top-bar-glass {
     margin: 10px 12px;
@@ -483,4 +497,17 @@ button {
     padding: 8px 10px;
     font-size: 0.68rem;
   }
+}
+
+@media (max-width: 600px) {
+  .attract-frame { padding: 1.5rem 1rem; }
+  .attract-title { font-size: clamp(1.6rem, 8vw, 3rem); letter-spacing: 0.08em; }
+  .top-bar-glass { flex-wrap: wrap; }
+  .results-inner { padding: 1.25rem; }
+  .results-header { flex-wrap: wrap; }
+  .leaderboard-root { height: 100%; overflow: auto; padding: 1rem; }
+  .leaderboard-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .leaderboard-table { font-size: 0.7rem; }
+  .leaderboard-table th, .leaderboard-table td { padding: 0.6rem 0.25rem; }
+  .leaderboard-table .rank-badge { min-width: 0; padding: 0.35rem 0.25rem; font-size: 0.5rem; letter-spacing: 0.04em; }
 }

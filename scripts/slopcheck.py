@@ -3,7 +3,7 @@
 
 Rule set merged from howshannon/slop-cop (MIT), weijt606/anti-vibe-writing (MIT),
 BryanBenner/de-ai-gate (MIT), ryvn-dev/no-misread (MIT), Tomsabay/academic-deai-audit (MIT)
-and Michael's house rules (no em dashes, no en dashes, "Brief Factory" is a name, not a tell).
+and Brief Factory's house rules (no em dashes, no en dashes, "Brief Factory" is a name, not a tell).
 
 Usage:
   slopcheck.sh FILE_OR_DIR [...] [--code] [--deep] [--json] [--summary] [--top N]

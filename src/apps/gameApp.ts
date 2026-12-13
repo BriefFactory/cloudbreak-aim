@@ -12,6 +12,7 @@ import {
   recordRunStats,
   resetDailyLeaderboard,
   saveSettings,
+  storageWarning,
   todayKey,
   type BoothSettings,
   type RunSummary,
@@ -37,9 +38,12 @@ export function mountGameApp(root: HTMLElement): () => void {
   let inactivity = createInactivityTimer(20_000);
   let operatorOpen = false;
   let attractRaf = 0;
+  let idleRaf = 0;
+  let hudRaf = 0;
 
   root.innerHTML = `
     <div class="game-root" data-testid="game-root">
+      <p class="storage-warning" data-testid="storage-warning" role="status" hidden></p>
       <canvas class="game-canvas" data-testid="game-canvas"></canvas>
       <div class="layer attract-panel interactive" data-testid="attract-layer">
         <div class="attract-frame">
@@ -118,6 +122,14 @@ export function mountGameApp(root: HTMLElement): () => void {
   const callsignError = root.querySelector('[data-testid="callsign-error"]')!;
   const operatorPanel = root.querySelector('[data-testid="operator-panel"]')!;
   const attractToolbar = root.querySelector('[data-testid="attract-toolbar"]')!;
+  const submitScore = root.querySelector<HTMLButtonElement>('[data-testid="submit-score"]')!;
+  const warningEl = root.querySelector<HTMLElement>('[data-testid="storage-warning"]')!;
+  const showStorageWarning = (): void => {
+    warningEl.textContent = storageWarning();
+    warningEl.hidden = !storageWarning();
+  };
+  window.addEventListener('cloudbreak-storage-warning', showStorageWarning);
+  showStorageWarning();
 
   const syncAudioShakeButtons = (): void => {
     const muteLabel = settings.muted ? 'Unmute' : 'Mute';
@@ -204,11 +216,13 @@ export function mountGameApp(root: HTMLElement): () => void {
     `;
     callsignInput.value = '';
     callsignError.textContent = '';
+    submitScore.disabled = false;
     setScreen('results');
     publishBoard();
   };
 
   const beginRun = (): void => {
+    cancelAnimationFrame(hudRaf);
     settings = loadSettings();
     engine?.destroy();
     engine = new GameEngine({
@@ -234,9 +248,9 @@ export function mountGameApp(root: HTMLElement): () => void {
         updateHud(engine.getTelemetry(), engine.getElapsed(), engine.getPhase());
         hudTimer = ts;
       }
-      requestAnimationFrame(hudLoop);
+      hudRaf = requestAnimationFrame(hudLoop);
     };
-    requestAnimationFrame(hudLoop);
+    hudRaf = requestAnimationFrame(hudLoop);
     engine.start();
   };
 
@@ -280,13 +294,13 @@ export function mountGameApp(root: HTMLElement): () => void {
   root.querySelector('[data-testid="operator-leaderboard"]')!.addEventListener('click', openLeaderboard);
 
   root.querySelector('[data-testid="submit-score"]')!.addEventListener('click', () => {
-    if (!lastSummary) return;
+    if (!lastSummary || submitScore.disabled) return;
     const tag = sanitizeCallsign(callsignInput.value);
     if (!isCallsignAllowed(tag)) {
       callsignError.textContent = 'Enter a valid 3-letter tag.';
       return;
     }
-    addLeaderboardEntry({
+    const saved = addLeaderboardEntry({
       callsign: tag,
       score: lastSummary.score,
       accuracy: lastSummary.accuracy,
@@ -295,6 +309,11 @@ export function mountGameApp(root: HTMLElement): () => void {
       rank: lastSummary.rank,
       timestamp: Date.now(),
     });
+    if (!saved) {
+      callsignError.textContent = 'Score was not saved. Check the storage notice before retrying.';
+      return;
+    }
+    submitScore.disabled = true;
     callsignError.textContent = 'Posted to daily board.';
     publishBoard();
     inactivity.reset();
@@ -345,6 +364,7 @@ export function mountGameApp(root: HTMLElement): () => void {
     persistSetting({ kioskAutoReset: (e.target as HTMLInputElement).checked });
   });
   root.querySelector('[data-testid="reset-daily"]')!.addEventListener('click', () => {
+    if (!window.confirm('Delete scores and run statistics for today (UTC)?')) return;
     resetDailyLeaderboard(todayKey());
     publishBoard();
   });
@@ -381,9 +401,9 @@ export function mountGameApp(root: HTMLElement): () => void {
       resetCountdownEl.textContent = '';
       inactivity.reset();
     }
-    requestAnimationFrame(idleLoop);
+    idleRaf = requestAnimationFrame(idleLoop);
   };
-  requestAnimationFrame(idleLoop);
+  idleRaf = requestAnimationFrame(idleLoop);
 
   const onActivity = (): void => {
     if (screen === 'results') inactivity.reset();
@@ -396,11 +416,14 @@ export function mountGameApp(root: HTMLElement): () => void {
 
   return () => {
     cancelAnimationFrame(attractRaf);
+    cancelAnimationFrame(idleRaf);
+    cancelAnimationFrame(hudRaf);
     engine?.destroy();
     bus.close();
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('mousemove', onActivity);
     window.removeEventListener('mousedown', onActivity);
+    window.removeEventListener('cloudbreak-storage-warning', showStorageWarning);
     root.innerHTML = '';
   };
 }

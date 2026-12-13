@@ -26,7 +26,7 @@ export function sanitizeCallsign(raw: string): string {
 }
 
 export function isCallsignAllowed(callsign: string): boolean {
-  if (callsign.length !== 3) return false;
+  if (!/^[A-Z]{3}$/.test(callsign)) return false;
   if (BLOCKED.has(callsign)) return false;
   if (/^([A-Z])\1{2}$/.test(callsign)) return false;
   return true;

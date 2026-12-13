@@ -2,6 +2,8 @@
 
 Project: Cloudbreak, a Brief Factory booth aim and reaction mini game
 
+This is a historical account of the earlier JetBrains pass. Current checks and deployment controls are recorded in [REVIEW.md](REVIEW.md).
+
 Hackathon: Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Category 3: Event Mini Game)
 
 ## Scope of this pass
@@ -16,7 +18,7 @@ Cloudbreak was built earlier with other tools: a Vite, TypeScript and Canvas gam
 | JetBrains Air | Agent workspace used to start, follow and review the Junie session, including the side-by-side diff review of the changes. |
 | Junie (Junie Lite, JetBrains AI provider) | Coding agent that planned the review, wrote the tests, reproduced the bugs, applied the fixes and ran the test suite. |
 
-![WebStorm 2026.3.1 with the Cloudbreak project open, Manage Licenses dialog showing non-commercial use (licensee name redacted)](docs/ai-showcase/01-license-non-commercial.png) <!-- slopcheck:ignore -->
+The license-dialog screenshot is omitted from the current source tree because it contains account license metadata. The original is retained in the repository history.
 
 ## The prompt
 
@@ -98,14 +100,14 @@ Result: 6 test files passed, 18 tests passed.
 - Reviewed each changed line in Air's diff view, as described above.
 - Re-ran the unit tests outside the agent session.
 - Checked the callers: `gameApp.ts` feeds the idle timer with `performance.now()` deltas, and the engine grows tracking lock time by frame steps, to judge how reachable each bug is in real play.
-- Confirmed the GitHub Pages build still passes, since the deploy workflow runs `npm run build` and `npm test` on every push to `main`.
+- At the time of that pass, the GitHub Pages workflow ran the build and tests on `main` pushes. The source publication procedure now requires disabling that workflow at repository level before a push.
 
 Not covered by this pass: booth hardware frame rate, hall audio levels and second-monitor leaderboard sync were not re-tested here.
 
 ## Evidence in this repo
 
 - `.idea/`: WebStorm project files (`workspace.xml` and other per-user files stay ignored by `.idea/.gitignore`).
-- `docs/ai-showcase/`: the four screenshots embedded above. The licensee name in the license dialog was blurred. <!-- slopcheck:ignore -->
+- `docs/ai-showcase/`: the three session screenshots embedded above. <!-- slopcheck:ignore -->
 
 ## Build commands (for judges)
 

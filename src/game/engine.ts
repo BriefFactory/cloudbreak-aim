@@ -180,6 +180,7 @@ export class GameEngine {
     if (performance.now() / 1000 < hit.telegraphUntil) {
       this.telemetry.registerShot();
       this.telemetry.registerMiss();
+      this.streak = 0;
       return;
     }
     this.telemetry.registerShot();
@@ -259,6 +260,7 @@ export class GameEngine {
         performance.now() / 1000,
         this.phase,
       );
+      this.hoverTarget = hitTargetAt(this.targets, this.mouseX, this.mouseY);
       if (this.phase === 'tracking' && this.hoverTarget?.alive && this.hoverTarget.kind === 'drone') {
         this.hoverTarget.lockMs += dt * 1000;
       }

@@ -57,9 +57,9 @@ describe('leaderboard persistence', () => {
       },
       dateKey,
     );
-    expect(stats.runsPlayed).toBe(1);
-    expect(stats.fastestReactionMs).toBe(210);
-    expect(stats.highestAccuracy).toBe(60);
+    expect(stats?.runsPlayed).toBe(1);
+    expect(stats?.fastestReactionMs).toBe(210);
+    expect(stats?.highestAccuracy).toBe(60);
     expect(todayKey(new Date('2099-01-01'))).toBe(dateKey);
   });
 });

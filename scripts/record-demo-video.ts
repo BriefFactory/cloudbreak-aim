@@ -217,7 +217,7 @@ async function main(): Promise<void> {
   await page.getByTestId('results-layer').waitFor({ timeout: 8000 });
   await waitMs(page, 1500);
 
-  await page.getByTestId('callsign-input').fill('C9B');
+  await page.getByTestId('callsign-input').fill('CBR');
   await page.getByTestId('submit-score').click();
   await page.getByTestId('callsign-error').waitFor({ timeout: 5000 });
   const posted = await page.getByTestId('callsign-error').textContent();
@@ -228,7 +228,7 @@ async function main(): Promise<void> {
 
   await page.goto(`${BASE}/?mode=leaderboard`);
   await page.getByTestId('leaderboard-body').waitFor();
-  await page.locator('[data-testid="leaderboard-body"]').getByText('C9B').waitFor({
+  await page.locator('[data-testid="leaderboard-body"]').getByText('CBR').waitFor({
     timeout: 8000,
   });
   await waitMs(page, 4200);

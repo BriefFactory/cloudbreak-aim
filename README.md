@@ -9,7 +9,7 @@ This project is original work and does not imply endorsement by Cloud9 or JetBra
 ## How to run
 
 ```bash
-npm install
+npm ci --ignore-scripts --no-audit --no-fund
 npm run dev
 ```
 
@@ -34,7 +34,7 @@ Deploy the `dist/` folder to any static host or open `dist/index.html` from a lo
    - Reset daily scores
    - Launch the leaderboard window
 4. Audio and feel: use **Mute** and **Shake On/Off** in the top-right toolbar.
-5. Daily rollover: leaderboard keys are stored per calendar day in `localStorage`.
+5. Daily rollover: leaderboard keys use UTC calendar days in `localStorage`, not the booth's local timezone. Storage problems appear as a notice; a failed post never shows as saved.
 
 ## Gameplay methodology
 
@@ -53,9 +53,16 @@ npm test
 npx playwright install chromium
 npm run test:e2e
 npm run screenshots
+node tests/browser.cjs
 ```
 
 `npm run screenshots` writes 1920x1080 images to `media/`.
+
+`node tests/browser.cjs` checks the built `dist/` through intercepted local files. It needs the Chromium installation above, makes no external requests, and writes to `browser-results/`. It checks attract and board layouts at 390, 768 and 1440 pixels, posting, invalid saved data and blocked storage. The game itself requires a mouse; this is not a touch-control implementation.
+
+The existing `media/` captures and recording script use synthetic scores for demonstration. They are not player performance evidence. The full Playwright suite and video recorder remain separate from this focused check. See [REVIEW.md](REVIEW.md) for tested scope and limits.
+
+The source publication procedure disables the existing Pages workflow at repository level before updating `main`. The checked-in workflow definition retains its original push trigger. Enabling that workflow again allows source pushes to deploy the game.
 
 ## URL parameters
 
@@ -71,3 +78,4 @@ npm run screenshots
 ## License
 
 MIT. See [LICENSE](LICENSE).
+DM Sans and DM Mono retain their full OFL notices under `public/fonts/`.

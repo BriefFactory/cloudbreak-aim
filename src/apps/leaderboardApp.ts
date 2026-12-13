@@ -1,7 +1,7 @@
 import { CloudbreakBus } from '../lib/broadcast';
 import { GAME_TITLE, STUDIO_CREDIT } from '../lib/branding';
 import { rankBadgeClass } from '../lib/rankBadge';
-import { loadDailyStats, loadLeaderboard, todayKey } from '../lib/storage';
+import { loadDailyStats, loadLeaderboard, storageWarning, todayKey } from '../lib/storage';
 import '../styles/global.css';
 
 export function mountLeaderboardApp(root: HTMLElement): () => void {
@@ -10,6 +10,7 @@ export function mountLeaderboardApp(root: HTMLElement): () => void {
 
   root.innerHTML = `
     <div class="leaderboard-root" data-testid="leaderboard-root">
+      <p class="storage-warning" data-testid="storage-warning" role="status" hidden></p>
       <header class="leaderboard-header">
         <div>
           <p class="attract-sub" style="margin:0;">${STUDIO_CREDIT}</p>
@@ -35,10 +36,17 @@ export function mountLeaderboardApp(root: HTMLElement): () => void {
   const statsEl = root.querySelector('[data-testid="board-stats"]')!;
   const dateEl = root.querySelector('[data-testid="board-date"]')!;
   const ticker = root.querySelector('[data-testid="live-ticker"]')!;
+  const warningEl = root.querySelector<HTMLElement>('[data-testid="storage-warning"]')!;
+  const showStorageWarning = (): void => {
+    warningEl.textContent = storageWarning();
+    warningEl.hidden = !storageWarning();
+  };
+  window.addEventListener('cloudbreak-storage-warning', showStorageWarning);
+  showStorageWarning();
 
   const render = (): void => {
     const dateKey = todayKey();
-    dateEl.textContent = `Session ${dateKey}`;
+    dateEl.textContent = `Session ${dateKey} (UTC)`;
     const entries = loadLeaderboard(dateKey).slice(0, 10);
     const stats = loadDailyStats(dateKey);
     statsEl.innerHTML = `
@@ -81,6 +89,7 @@ export function mountLeaderboardApp(root: HTMLElement): () => void {
   return () => {
     unsubscribe();
     window.removeEventListener('storage', storageListener);
+    window.removeEventListener('cloudbreak-storage-warning', showStorageWarning);
     clearInterval(interval);
     bus.close();
     root.innerHTML = '';

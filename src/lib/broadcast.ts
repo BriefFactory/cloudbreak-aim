@@ -28,7 +28,11 @@ export class CloudbreakBus {
   subscribe(handler: (message: CloudbreakMessage) => void): () => void {
     if (!this.channel) return () => undefined;
     const listener = (event: MessageEvent<CloudbreakMessage>) => {
-      handler(event.data);
+      const message = event.data;
+      if (!message || typeof message !== 'object') return;
+      if (message.type === 'live-status' && (typeof message.status !== 'string'
+        || typeof message.phaseLabel !== 'string' || !Number.isFinite(message.elapsedSec))) return;
+      if (['leaderboard', 'live-status', 'ping'].includes(message.type)) handler(message);
     };
     this.channel.addEventListener('message', listener);
     return () => this.channel?.removeEventListener('message', listener);

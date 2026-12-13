@@ -2,7 +2,7 @@
   "name": "cloudbreak-aim",
   "private": true,
   "version": "1.0.0",
-  "description": "Cloudbreak, an A Brief Factory booth mini-game",
+  "description": "Cloudbreak, a Brief Factory booth mini-game",
   "type": "module",
   "scripts": {
     "dev": "vite",

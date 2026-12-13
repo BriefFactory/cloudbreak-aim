@@ -13,7 +13,7 @@ export function demoLeaderboardRows(): LeaderboardEntry[] {
       rank: 'Master' as RankTier,
     },
     {
-      callsign: 'C9A',
+      callsign: 'CLD',
       score: 4310,
       accuracy: 88.4,
       medianReactionMs: 182,
