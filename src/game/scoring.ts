@@ -78,7 +78,7 @@ export function scoreHit(params: {
     bonus += reactionBonusMs(params.reactionMs);
   }
   if (params.phase === 'tracking' && params.trackingLockMs) {
-    bonus += Math.min(60, Math.floor(params.trackingLockMs / 40));
+    bonus += Math.min(60, Math.max(0, Math.floor(params.trackingLockMs / 40)));
   }
   return Math.round(base * mult + bonus);
 }

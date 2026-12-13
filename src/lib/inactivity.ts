@@ -16,7 +16,7 @@ export function createInactivityTimer(totalMs: number): {
   const tick = (deltaMs: number, isArmed: boolean): InactivityTimer => {
     armed = isArmed;
     if (armed && remaining > 0) {
-      remaining = Math.max(0, remaining - deltaMs);
+      remaining = Math.max(0, remaining - Math.max(0, deltaMs));
     }
     const state: InactivityState =
       !armed || remaining > 5000

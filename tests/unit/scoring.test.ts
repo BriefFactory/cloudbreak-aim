@@ -30,7 +30,14 @@ describe('scoring math', () => {
 
   it('computes hit score with phase and streak', () => {
     const points = scoreHit({ phase: 'reaction', streak: 4, reactionMs: 170 });
-    expect(points).toBeGreaterThan(150);
+    expect(points).toBe(266);
+  });
+
+  it('awards tracking lock bonuses without reducing the base score', () => {
+    expect(scoreHit({ phase: 'tracking', streak: 1, trackingLockMs: 0 })).toBe(120);
+    expect(scoreHit({ phase: 'tracking', streak: 1, trackingLockMs: 40 })).toBe(121);
+    expect(scoreHit({ phase: 'tracking', streak: 1, trackingLockMs: 10_000 })).toBe(180);
+    expect(scoreHit({ phase: 'tracking', streak: 1, trackingLockMs: -40 })).toBe(120);
   });
 
   it('computes accuracy and median reaction', () => {
