@@ -64,6 +64,10 @@ npm run screenshots
 | `?mode=leaderboard` | Second-monitor spectator leaderboard |
 | `?duration=8` | Short run length for QA (5 to 120 seconds) |
 
+## Built with
+
+- Built with WebStorm and JetBrains Air (with the Junie agent) for the review, testing and fix pass described in [AI_SHOWCASE.md](AI_SHOWCASE.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
