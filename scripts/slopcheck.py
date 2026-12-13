@@ -23,7 +23,7 @@ PROSE_EXT = {".md", ".mdx", ".txt", ".rst", ".html", ".htm"}
 CODE_EXT = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".py", ".sh", ".css", ".gd", ".lua", ".java", ".kt", ".swift", ".go", ".rs"}
 SKIP_DIRS = {"test-results", "playwright-report", ".git", "node_modules", "dist", "build", "out", ".next", ".cache", "__pycache__", "venv", ".venv",
              "vendor", "coverage", "target", ".idea", ".gradle", "Pods"}
-SKIP_NAMES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "LICENSE", "LICENSE.md", "LICENSE.txt", "CHANGELOG.md"}
+SKIP_NAMES = {"slopcheck.py", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "LICENSE", "LICENSE.md", "LICENSE.txt", "CHANGELOG.md"}
 MAX_BYTES = 1_500_000
 TICK = "\x60"
 
