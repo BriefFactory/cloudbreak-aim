@@ -1,8 +1,8 @@
 # Cloudbreak
 
-**A Brief Factory game** for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Category 3: Event Mini Game).
+A Brief Factory game for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Category 3: Event Mini Game).
 
-Cloudbreak is a booth-ready, mouse-only competitive aim and reaction mini-game. One big **PLAY** button drops players into a 90-second sky range across three 30-second phases: static flicks, moving tracking, and a reaction finale with decoys. Runs are scored locally with offline daily leaderboards synced across booth displays.
+Cloudbreak is a mouse-only aim and reaction mini-game for event booths. One big PLAY button drops players into a 90-second sky range across three 30-second phases: static flicks, moving tracking, and a reaction finale with decoys. Runs are scored locally with offline daily leaderboards synced across booth displays.
 
 This project is original work and does not imply endorsement by Cloud9 or JetBrains.
 
@@ -26,15 +26,15 @@ Deploy the `dist/` folder to any static host or open `dist/index.html` from a lo
 
 ## Booth setup
 
-1. **Main display:** open the built app at full screen on the primary monitor.
-2. **Leaderboard display:** click **Open Leaderboard Window** on the attract screen, or open the same build with `?mode=leaderboard` on the second monitor.
-3. **Operator controls:** press **Shift+B** for the Booth Operator panel:
+1. Main display: open the built app at full screen on the primary monitor.
+2. Leaderboard display: click **Open Leaderboard Window** on the attract screen, or open the same build with `?mode=leaderboard` on the second monitor.
+3. Operator controls: press **Shift+B** for the Booth Operator panel:
    - Toggle **Booth Express** (60-second runs)
    - Toggle **kiosk auto-reset** on the results screen (20-second idle countdown)
    - Reset daily scores
    - Launch the leaderboard window
-4. **Audio / feel:** use **Mute** and **Shake On/Off** in the top-right toolbar.
-5. **Daily rollover:** leaderboard keys are stored per calendar day in `localStorage`.
+4. Audio and feel: use **Mute** and **Shake On/Off** in the top-right toolbar.
+5. Daily rollover: leaderboard keys are stored per calendar day in `localStorage`.
 
 ## Gameplay methodology
 
@@ -66,7 +66,7 @@ npm run screenshots
 
 ## Built with
 
-- Built with WebStorm and JetBrains Air (with the Junie agent) for the review, testing and fix pass described in [AI_SHOWCASE.md](AI_SHOWCASE.md).
+- WebStorm and JetBrains Air (with the Junie agent) for the review, testing and fix pass described in [AI_SHOWCASE.md](AI_SHOWCASE.md).
 
 ## License
 
